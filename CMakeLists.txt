@@ -5,6 +5,7 @@ set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -31,6 +32,9 @@ function(add_ds_test target_name)
     )
 endfunction()
 
+add_ds_test(main include/main.cpp)
+add_ds_test(test_option		tests/option_test.cpp)
+add_ds_test(test_array		tests/array_test.cpp)
 # add_ds_test(test_01_assertions   tests/01_assertions.cpp)
 # add_ds_test(test_02_fixtures     tests/02_fixtures.cpp)
 # add_ds_test(test_03_parameterized tests/03_parameterized.cpp)
